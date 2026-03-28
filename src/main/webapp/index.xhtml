@@ -1,0 +1,76 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+    <h:head>
+        <title>Book Management - CRUD Application</title>
+        <h:outputStylesheet name="css/style.css"/>
+    </h:head>
+    <h:body>
+        <p:layout fullPage="true">
+            <p:layoutUnit position="north" size="100" header="Book Management System">
+                <h:outputText value="JSF + Primefaces + JPA + MySQL CRUD Application" style="font-size:24px; font-weight:bold;"/>
+            </p:layoutUnit>
+
+            <p:layoutUnit position="center">
+                <h:form id="form">
+                    <p:messages id="messages"/>
+                    
+                    <p:commandButton value="Add New Book" action="#{bookController.prepareCreate()}" 
+                                     icon="ui-icon-plus" styleClass="ui-button-success" ajax="false"/>
+
+                    <br/><br/>
+
+                    <p:dataTable id="datatable" var="book" value="#{bookController.bookList}" 
+                                 selection="#{bookController.selected}" rowKey="#{book.id}"
+                                 paginator="true" rows="10"
+                                 paginatorTemplate="{CurrentPageReport} {FirstPageLink} {PreviousPageLink} {PageLinks} {NextPageLink} {LastPageLink} {RowsPerPageDropdown}"
+                                 rowsPerPageTemplate="5,10,15,20,25,30">
+                        
+                        <p:column selectionMode="single" style="width:16px;text-align:center"/>
+
+                        <p:column headerText="ID" sortBy="#{book.id}" style="width:60px">
+                            <h:outputText value="#{book.id}"/>
+                        </p:column>
+
+                        <p:column headerText="Title" sortBy="#{book.title}" filterBy="#{book.title}" 
+                                  filterMatchMode="contains">
+                            <h:outputText value="#{book.title}"/>
+                        </p:column>
+
+                        <p:column headerText="Author" sortBy="#{book.author}" 
+                                  filterBy="#{book.author}" filterMatchMode="contains">
+                            <h:outputText value="#{book.author}"/>
+                        </p:column>
+
+                        <p:column headerText="Category" sortBy="#{book.category}">
+                            <h:outputText value="#{book.category}"/>
+                        </p:column>
+
+                        <p:column headerText="Year" sortBy="#{book.year}" style="width:80px">
+                            <h:outputText value="#{book.year}"/>
+                        </p:column>
+
+                        <p:column headerText="Price" sortBy="#{book.price}" style="width:100px">
+                            <h:outputText value="#{book.price}" />
+                        </p:column>
+
+                        <p:column headerText="Actions" style="width:140px;text-align:center">
+                            <p:commandButton value="Edit" action="#{bookController.prepareEdit()}" 
+                                             icon="ui-icon-pencil" styleClass="ui-button-warning" ajax="false"/>
+                            <p:commandButton value="Delete" action="#{bookController.delete()}" 
+                                             icon="ui-icon-trash" styleClass="ui-button-danger"
+                                             onclick="return confirm('Are you sure?');"/>
+                        </p:column>
+                    </p:dataTable>
+                </h:form>
+            </p:layoutUnit>
+
+            <p:layoutUnit position="south" size="50">
+                <h:outputText value="Copyright © 2026 Book Management System"/>
+            </p:layoutUnit>
+        </p:layout>
+    </h:body>
+</html>
